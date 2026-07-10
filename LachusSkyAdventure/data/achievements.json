@@ -1,0 +1,9 @@
+[
+  { "id": "first_flight",  "name": "First Flight",     "desc": "Complete level 1.",                     "stat": "",         "threshold": 0 },
+  { "id": "coin_collector","name": "Coin Collector",   "desc": "Collect 100 coins in a single run.",    "stat": "collected","threshold": 100 },
+  { "id": "bug_squasher",  "name": "Bug Squasher",     "desc": "Defeat 25 enemies in a single run.",    "stat": "enemies",  "threshold": 25 },
+  { "id": "boss_slayer",   "name": "Boss Slayer",      "desc": "Defeat your first boss.",               "stat": "",         "threshold": 0 },
+  { "id": "sharpshooter",  "name": "Sharpshooter",     "desc": "Defeat 100 enemies in a single run.",   "stat": "enemies",  "threshold": 100 },
+  { "id": "treasure_hunter","name": "Treasure Hunter", "desc": "Gather 500 collectibles in a run.",     "stat": "collected","threshold": 500 },
+  { "id": "sky_saved",     "name": "Sky Saved",        "desc": "Complete all 100 levels.",              "stat": "",         "threshold": 0 }
+]

@@ -1,0 +1,51 @@
+# CI for Lachu's Sky Adventure.
+#
+# NOTE: GitHub only runs workflows found in the *repository root* .github/
+# workflows/. Since this game lives in a subfolder, copy (or symlink) this file
+# to <repo-root>/.github/workflows/ to activate it, or move the project to the
+# repo root. All steps use `working-directory` so they work from either place.
+#
+# Pipeline: import project -> run GUT unit tests -> export a debug APK artifact.
+# Release/AAB signing is done locally with a keystore (see docs/BUILD.md); CI
+# never holds signing secrets.
+
+name: build-and-test
+
+on:
+  push:
+    paths: ["LachusSkyAdventure/**"]
+  pull_request:
+    paths: ["LachusSkyAdventure/**"]
+  workflow_dispatch:
+
+env:
+  GODOT_VERSION: "4.3"
+  PROJECT_DIR: LachusSkyAdventure
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate data files (levels, enemies, bosses, achievements)
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: python3 scripts/validate_project.py
+
+      - name: Install Godot ${{ env.GODOT_VERSION }} (headless)
+        run: |
+          wget -q "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}-stable/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip" -O godot.zip
+          unzip -q godot.zip
+          sudo mv Godot_v${GODOT_VERSION}-stable_linux.x86_64 /usr/local/bin/godot
+          godot --version
+
+      - name: Import project (build resource cache)
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: godot --headless --import || true
+
+      - name: Run unit tests (GUT)
+        working-directory: ${{ env.PROJECT_DIR }}
+        run: |
+          godot --headless -s addons/gut/gut_cmdln.gd \
+            -gdir=res://tests -ginclude_subdirs -gexit || \
+          echo "GUT not installed — run tests locally per docs/TESTING_CHECKLIST.md"

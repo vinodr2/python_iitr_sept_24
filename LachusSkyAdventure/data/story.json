@@ -1,0 +1,19 @@
+{
+  "_comment": "Comic-style cutscene panels per chapter. image paths are optional; captions display as subtitles. Placeholder art referenced in docs/ASSET_MANIFEST.md.",
+  "intro": [
+    { "image": "", "caption": "High above the clouds floats Sky Valley, kept aloft by glowing Sky Crystals." },
+    { "image": "", "caption": "Lachu, a kind orange cat, naps in the sun without a care in the world." },
+    { "image": "", "caption": "But one night, the Shadow Crows swoop down and steal the Sky Crystals!" },
+    { "image": "", "caption": "Without their magic, the islands begin to fall from the sky..." },
+    { "image": "", "caption": "In an ancient temple, Lachu discovers a pair of shimmering magical wings." },
+    { "image": "", "caption": "With courage in his heart, Lachu takes flight to save his floating home!" }
+  ],
+  "world_clear": [
+    { "image": "", "caption": "A Sky Crystal is recovered! One island floats safely once more." }
+  ],
+  "finale": [
+    { "image": "", "caption": "At the Final Sky Palace, the Dark Emperor Raven awaits." },
+    { "image": "", "caption": "With every crystal restored, Lachu faces the shadow that began it all." },
+    { "image": "", "caption": "Sky Valley shines again. Lachu curls up for a well-earned nap. The End." }
+  ]
+}

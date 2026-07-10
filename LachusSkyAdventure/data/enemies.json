@@ -1,0 +1,51 @@
+{
+  "_comment": "Enemy definitions. type=Constants.EnemyType, elements use Constants.DamageElement (PHYSICAL=0 ICE=1 FIRE=2 LIGHTNING=3 MAGIC=4). behavior: walker|flyer|jumper|chaser|shooter|drifter.",
+  "crow": {
+    "type": 0, "behavior": "flyer", "health": 2, "speed": 90, "damage": 1,
+    "weaknesses": [3], "resistances": [], "xp": 5
+  },
+  "robotic_owl": {
+    "type": 1, "behavior": "shooter", "health": 4, "speed": 40, "damage": 1,
+    "weaknesses": [3], "resistances": [0], "xp": 8
+  },
+  "ghost_bat": {
+    "type": 2, "behavior": "drifter", "health": 2, "speed": 70, "damage": 1,
+    "weaknesses": [4], "resistances": [0], "xp": 6
+  },
+  "spider": {
+    "type": 3, "behavior": "walker", "health": 3, "speed": 55, "damage": 1,
+    "weaknesses": [2], "resistances": [], "xp": 5
+  },
+  "crab": {
+    "type": 4, "behavior": "walker", "health": 4, "speed": 45, "damage": 1,
+    "weaknesses": [3], "resistances": [1], "xp": 6
+  },
+  "slime": {
+    "type": 5, "behavior": "jumper", "health": 3, "speed": 50, "damage": 1,
+    "weaknesses": [2], "resistances": [1], "xp": 5
+  },
+  "fire_spirit": {
+    "type": 6, "behavior": "flyer", "health": 3, "speed": 85, "damage": 2,
+    "weaknesses": [1], "resistances": [2], "xp": 9
+  },
+  "ice_monster": {
+    "type": 7, "behavior": "chaser", "health": 5, "speed": 60, "damage": 1,
+    "weaknesses": [2], "resistances": [1], "xp": 10
+  },
+  "stone_golem": {
+    "type": 8, "behavior": "walker", "health": 8, "speed": 30, "damage": 2,
+    "weaknesses": [3], "resistances": [0, 2], "xp": 14
+  },
+  "mechanical_bee": {
+    "type": 9, "behavior": "flyer", "health": 3, "speed": 120, "damage": 1,
+    "weaknesses": [3], "resistances": [], "xp": 8
+  },
+  "plant_monster": {
+    "type": 10, "behavior": "shooter", "health": 4, "speed": 20, "damage": 1,
+    "weaknesses": [2], "resistances": [4], "xp": 9
+  },
+  "shadow_wolf": {
+    "type": 11, "behavior": "chaser", "health": 6, "speed": 95, "damage": 2,
+    "weaknesses": [4], "resistances": [0], "xp": 12
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "_comment": "Boss definitions, one per boss level. phases evaluate top-to-bottom by remaining hp fraction; pattern: dive|hover_shoot|charge|chase.",
+  "crow_king": {
+    "name": "Giant Crow King", "health": 60,
+    "phases": [
+      { "hp_pct": 1.00, "pattern": "hover_shoot", "speed": 1.0 },
+      { "hp_pct": 0.60, "pattern": "dive",        "speed": 1.3 },
+      { "hp_pct": 0.30, "pattern": "dive",        "speed": 1.7 }
+    ]
+  },
+  "ice_dragon": {
+    "name": "Ice Dragon", "health": 80,
+    "phases": [
+      { "hp_pct": 1.00, "pattern": "hover_shoot", "speed": 1.0 },
+      { "hp_pct": 0.55, "pattern": "charge",      "speed": 1.4 },
+      { "hp_pct": 0.25, "pattern": "dive",        "speed": 1.8 }
+    ]
+  },
+  "mechanical_owl": {
+    "name": "Mechanical Owl", "health": 90,
+    "phases": [
+      { "hp_pct": 1.00, "pattern": "hover_shoot", "speed": 1.1 },
+      { "hp_pct": 0.50, "pattern": "hover_shoot", "speed": 1.6 },
+      { "hp_pct": 0.25, "pattern": "charge",      "speed": 2.0 }
+    ]
+  },
+  "forest_guardian": {
+    "name": "Forest Guardian", "health": 100,
+    "phases": [
+      { "hp_pct": 1.00, "pattern": "charge", "speed": 1.0 },
+      { "hp_pct": 0.50, "pattern": "chase",  "speed": 1.5 }
+    ]
+  },
+  "shadow_wizard": {
+    "name": "Shadow Wizard", "health": 110,
+    "phases": [
+      { "hp_pct": 1.00, "pattern": "hover_shoot", "speed": 1.2 },
+      { "hp_pct": 0.60, "pattern": "dive",        "speed": 1.5 },
+      { "hp_pct": 0.30, "pattern": "hover_shoot", "speed": 2.0 }
+    ]
+  },
+  "sky_kraken": {
+    "name": "Sky Kraken", "health": 130,
+    "phases": [
+      { "hp_pct": 1.00, "pattern": "charge",      "speed": 1.1 },
+      { "hp_pct": 0.55, "pattern": "hover_shoot", "speed": 1.6 },
+      { "hp_pct": 0.25, "pattern": "dive",        "speed": 2.1 }
+    ]
+  },
+  "crystal_titan": {
+    "name": "Crystal Titan", "health": 150,
+    "phases": [
+      { "hp_pct": 1.00, "pattern": "charge", "speed": 1.0 },
+      { "hp_pct": 0.60, "pattern": "dive",   "speed": 1.4 },
+      { "hp_pct": 0.30, "pattern": "charge", "speed": 1.9 }
+    ]
+  },
+  "dark_emperor_raven": {
+    "name": "Dark Emperor Raven", "health": 220,
+    "phases": [
+      { "hp_pct": 1.00, "pattern": "hover_shoot", "speed": 1.2 },
+      { "hp_pct": 0.70, "pattern": "dive",        "speed": 1.6 },
+      { "hp_pct": 0.45, "pattern": "charge",      "speed": 2.0 },
+      { "hp_pct": 0.20, "pattern": "dive",        "speed": 2.5 }
+    ]
+  }
+}
