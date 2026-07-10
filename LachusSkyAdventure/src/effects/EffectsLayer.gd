@@ -43,6 +43,5 @@ func _spawn(effect_name: String, pos: Vector2) -> void:
 	p.scale_amount_max = 4.0
 	p.color = preset["color"]
 	add_child(p)
-	# Auto-clean once the burst finishes.
-	get_tree().create_timer(1.0).timeout.connect(func():
-		if is_instance_valid(p): p.queue_free())
+	# CPUParticles2D emits `finished` when a one-shot burst completes; free then.
+	p.finished.connect(p.queue_free)

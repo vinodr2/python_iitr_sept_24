@@ -93,7 +93,7 @@ enum GameScreen { BOOT, MAIN_MENU, LEVEL_SELECT, GAMEPLAY, PAUSE, SHOP, ACHIEVEM
 #  World theme table — one entry per 10-level world (15 worlds > 100 levels,
 #  so worlds cycle their extra themes into later level bands).
 # ---------------------------------------------------------------------------
-const WORLDS := [
+var WORLDS := [
 	{ "id": 0,  "name": "Green Meadows",     "tint": Color(0.62, 0.86, 0.45), "music": "world_meadows" },
 	{ "id": 1,  "name": "Whispering Forest", "tint": Color(0.30, 0.62, 0.34), "music": "world_forest" },
 	{ "id": 2,  "name": "River & Waterfalls","tint": Color(0.36, 0.72, 0.86), "music": "world_river" },
@@ -110,6 +110,30 @@ const WORLDS := [
 	{ "id": 13, "name": "Crystal Expanse",   "tint": Color(0.72, 0.60, 0.92), "music": "world_crystal" },
 	{ "id": 14, "name": "Final Sky Palace",  "tint": Color(0.98, 0.90, 0.66), "music": "world_palace" },
 ]
+
+# Name->enum maps, built once at startup. Using explicit String keys avoids any
+# String/StringName ambiguity when looking up enum values from JSON data.
+var _collectible_map: Dictionary = {}
+var _powerup_map: Dictionary = {}
+
+func _ready() -> void:
+	for k in CollectibleType.keys():
+		_collectible_map[String(k)] = CollectibleType[k]
+	for k in PowerupType.keys():
+		_powerup_map[String(k)] = PowerupType[k]
+
+## Maps a collectible type name (from level JSON) to its enum value.
+func collectible_from_name(n: String) -> int:
+	return _collectible_map.get(n, CollectibleType.COIN)
+
+## Maps a power-up type name (from level JSON) to its enum value.
+func powerup_from_name(n: String) -> int:
+	return _powerup_map.get(n, PowerupType.SHIELD)
+
+## Human-readable label for a shot type enum value.
+func shot_name(shot: int) -> String:
+	var keys := ShotType.keys()
+	return String(keys[shot]).capitalize() if shot >= 0 and shot < keys.size() else "Normal"
 
 ## Returns the world descriptor for a 1-based level number.
 func world_for_level(level_number: int) -> Dictionary:

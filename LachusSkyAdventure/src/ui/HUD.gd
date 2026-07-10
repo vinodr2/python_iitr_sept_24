@@ -19,7 +19,7 @@ func _ready() -> void:
 	EventBus.shot_type_changed.connect(_on_shot)
 	EventBus.boss_spawned.connect(_on_boss_spawned)
 	EventBus.boss_health_changed.connect(_on_boss_health)
-	EventBus.boss_defeated.connect(func(_n): _boss_bar.visible = false; _boss_label.visible = false)
+	EventBus.boss_defeated.connect(_on_boss_defeated_hud)
 	_on_coins(GameManager.current_save.get("economy", {}).get("coins", 0))
 
 func _process(_delta: float) -> void:
@@ -78,7 +78,7 @@ func _on_coins(total: int) -> void:
 	_coin_label.text = "Coins: %d" % total
 
 func _on_shot(shot: int) -> void:
-	_shot_label.text = "Shot: %s" % Constants.ShotType.keys()[shot].capitalize()
+	_shot_label.text = "Shot: %s" % Constants.shot_name(shot)
 
 func _on_boss_spawned(boss_name: String, max_health: int) -> void:
 	_boss_label.text = boss_name
@@ -89,6 +89,10 @@ func _on_boss_spawned(boss_name: String, max_health: int) -> void:
 
 func _on_boss_health(cur: int, _max: int) -> void:
 	_boss_bar.value = cur
+
+func _on_boss_defeated_hud(_boss_name: String) -> void:
+	_boss_bar.visible = false
+	_boss_label.visible = false
 
 func _toggle_pause() -> void:
 	var existing := get_tree().current_scene.get_node_or_null("PauseMenu")

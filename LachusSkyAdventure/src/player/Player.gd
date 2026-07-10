@@ -54,6 +54,11 @@ const PROJECTILE_SCENE := "res://scenes/projectiles/EnergyBall.tscn"
 func _ready() -> void:
 	hearts = max_hearts
 	energy = Constants.ENERGY_MAX
+	# Player occupies the "player" physics layer and only physically collides
+	# with the solid world; enemies/hazards/pickups are Area2Ds that detect the
+	# player via their own masks (see layer_names in project.godot).
+	collision_layer = 1 << 1
+	collision_mask = 1 << 0
 	add_to_group("player")
 	# Pre-warm the projectile pool so the first shot never hitches.
 	ObjectPoolManager.prewarm(PROJECTILE_SCENE, 24)
@@ -190,11 +195,9 @@ func _fire() -> void:
 	var dirs := _shot_directions(_current_shot)
 	var scene := get_tree().current_scene
 	for d in dirs:
-		var ball := ObjectPoolManager.acquire(PROJECTILE_SCENE)
-		# Move the pooled node into the active level so it participates in the
-		# world's physics; the projectile returns itself to the pool on expiry.
-		if ball.get_parent() != scene:
-			ball.reparent(scene) if ball.get_parent() else scene.add_child(ball)
+		# Pull a projectile from the pool straight into the active level; it
+		# returns itself to the pool on expiry.
+		var ball := ObjectPoolManager.acquire_into(PROJECTILE_SCENE, scene)
 		if ball.has_method("launch"):
 			ball.launch(origin, d, _current_shot, self)
 	EventBus.shot_fired.emit(_current_shot)

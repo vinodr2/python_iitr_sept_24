@@ -54,10 +54,12 @@ func _level_button(n: int) -> Button:
 	var boss := " (Boss)" if Constants.is_boss_level(n) else ""
 	if unlocked:
 		b.text = "%d%s\n%s" % [n, boss, "★".repeat(stars) + "☆".repeat(3 - stars)]
-		b.pressed.connect(func():
-			EventBus.request_sfx.emit("ui_click")
-			GameManager.start_level(n))
+		b.pressed.connect(_play_level.bind(n))
 	else:
 		b.text = "🔒\n%d" % n
 		b.disabled = true
 	return b
+
+func _play_level(n: int) -> void:
+	EventBus.request_sfx.emit("ui_click")
+	GameManager.start_level(n)

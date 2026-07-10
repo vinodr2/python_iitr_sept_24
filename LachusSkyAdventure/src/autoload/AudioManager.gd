@@ -29,7 +29,9 @@ func _ready() -> void:
 	apply_volumes()
 	# React to gameplay through the event bus (decoupled from callers).
 	EventBus.request_music.connect(play_music)
-	EventBus.request_sfx.connect(play_sfx)
+	# Wrap in a lambda so the signal's single argument maps cleanly onto
+	# play_sfx's optional second parameter across Godot versions.
+	EventBus.request_sfx.connect(func(n: String): play_sfx(n))
 
 # ---------------------------------------------------------------------------
 #  Music (double-buffered cross-fade)

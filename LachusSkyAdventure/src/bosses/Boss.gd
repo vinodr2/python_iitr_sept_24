@@ -54,11 +54,17 @@ func _physics_process(delta: float) -> void:
 	if _dead:
 		return
 	_time += delta
+	if not is_instance_valid(_player):
+		_player = _find_player()
 	_attack_timer -= delta
 	_update_phase()
 	var pat := _current_pattern()
 	_run_pattern(pat, delta)
 	move_and_slide()
+	# Melee/charge patterns hurt the player on contact (i-frames prevent spam).
+	if is_instance_valid(_player) and global_position.distance_to(_player.global_position) < 90.0:
+		if _player.has_method("take_damage"):
+			_player.take_damage(1, self)
 
 # ---------------------------------------------------------------------------
 #  Phase management
@@ -121,8 +127,7 @@ func _spawn_projectile_fan(count: int) -> void:
 	var base := Vector2.LEFT if is_instance_valid(_player) and _player.global_position.x < global_position.x else Vector2.RIGHT
 	for i in count:
 		var ang := lerpf(-0.5, 0.5, float(i) / maxf(1, count - 1))
-		var shot := ObjectPoolManager.acquire(path)
-		get_tree().current_scene.add_child(shot)
+		var shot := ObjectPoolManager.acquire_into(path, get_tree().current_scene)
 		if shot.has_method("launch"):
 			shot.launch(global_position, base.rotated(ang))
 

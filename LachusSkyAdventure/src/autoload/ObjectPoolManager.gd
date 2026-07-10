@@ -45,6 +45,18 @@ func acquire(scene_path: String) -> Node:
 	node.visible = true
 	return node
 
+## Acquire an instance and reparent it under `parent` (e.g. the active level),
+## preserving its global transform. Use this instead of acquire()+add_child so
+## callers never hit "node already has a parent" from the pool container.
+func acquire_into(scene_path: String, parent: Node) -> Node:
+	var node := acquire(scene_path)
+	if node.get_parent() != parent:
+		if node.get_parent():
+			node.reparent(parent)
+		else:
+			parent.add_child(node)
+	return node
+
 ## Return an instance to its pool for reuse.
 func release(node: Node) -> void:
 	if not is_instance_valid(node):
@@ -79,4 +91,8 @@ func _instantiate(scene_path: String) -> Node:
 	node.process_mode = Node.PROCESS_MODE_DISABLED
 	node.visible = false
 	_container.add_child(node)
+	# Ensure freshly pre-warmed nodes are fully asleep (e.g. Area2D monitoring
+	# off) so they can't fire callbacks while parked in the pool.
+	if node.has_method("pool_sleep"):
+		node.call("pool_sleep")
 	return node

@@ -32,8 +32,9 @@ func _ready() -> void:
 	_entities = Node2D.new(); _entities.name = "Entities"; add_child(_entities)
 	_apply_theme()
 	_build_geometry()
-	_spawn_entities()
+	# Spawn the player first so enemies/bosses can find it on _ready.
 	_spawn_player()
+	_spawn_entities()
 	_build_goal()
 	_connect_signals()
 	set_process(true)
@@ -84,9 +85,14 @@ func _build_platform(rect: Rect2, is_hazard: bool) -> void:
 		area.collision_mask = 1 << 1
 		var acs := CollisionShape2D.new(); acs.shape = rs.duplicate()
 		area.add_child(acs)
-		area.body_entered.connect(func(n): if n.has_method("take_damage"): n.take_damage(1, area))
+		area.body_entered.connect(_on_hazard_body)
 		body.add_child(area)
 	_world_root.add_child(body)
+
+## Damages anything with a health interface that touches a hazard.
+func _on_hazard_body(n: Node) -> void:
+	if n.has_method("take_damage"):
+		n.take_damage(1, self)
 
 # ---------------------------------------------------------------------------
 #  Entities
@@ -99,8 +105,6 @@ func _spawn_entities() -> void:
 		_spawn_enemy(e)
 	for c in data.get("collectibles", []):
 		_spawn_collectible(c)
-		if String(c.get("type", "")) == "COIN":
-			pass
 	for pu in data.get("powerups", []):
 		_spawn_powerup(pu)
 
@@ -124,7 +128,7 @@ func _spawn_collectible(c: Dictionary) -> void:
 	if not ResourceLoader.exists(CollectibleScene):
 		return
 	var node: Collectible = load(CollectibleScene).instantiate()
-	node.type = Constants.CollectibleType.get(String(c.get("type", "COIN")), Constants.CollectibleType.COIN)
+	node.type = Constants.collectible_from_name(String(c.get("type", "COIN")))
 	node.value = int(c.get("value", 1))
 	node.position = Vector2(c.get("x", 0), c.get("y", 0))
 	_entities.add_child(node)
@@ -133,7 +137,7 @@ func _spawn_powerup(p: Dictionary) -> void:
 	if not ResourceLoader.exists(PowerupScene):
 		return
 	var node: Powerup = load(PowerupScene).instantiate()
-	node.type = Constants.PowerupType.get(String(p.get("type", "SHIELD")), Constants.PowerupType.SHIELD)
+	node.type = Constants.powerup_from_name(String(p.get("type", "SHIELD")))
 	node.duration = float(p.get("duration", 8.0))
 	node.position = Vector2(p.get("x", 0), p.get("y", 0))
 	_entities.add_child(node)
@@ -155,8 +159,7 @@ func _attach_camera_to_player() -> void:
 	cam.limit_top = -400
 	cam.limit_right = int(data["width"])
 	cam.limit_bottom = int(data["height"]) + 200
-	if get_node_or_null("/root") and has_node("/root"):
-		pass
+	# Attach the trauma-based shake behaviour (CameraShake extends Camera2D).
 	cam.set_script(load("res://src/effects/CameraShake.gd"))
 	_player.add_child(cam)
 	cam.make_current()

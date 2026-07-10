@@ -60,6 +60,9 @@ func _physics_process(delta: float) -> void:
 	if _dead:
 		return
 	_time += delta
+	# Lazily (re)acquire the player so spawn order and respawns never matter.
+	if not is_instance_valid(_player):
+		_player = _find_player()
 	_process_status_effects(delta)
 	var speed_scale := 0.4 if _frozen > 0.0 else 1.0
 
@@ -135,8 +138,7 @@ func _fire_at_player() -> void:
 	var path := "res://scenes/enemies/EnemyShot.tscn"
 	if not ResourceLoader.exists(path):
 		return
-	var shot := ObjectPoolManager.acquire(path)
-	get_tree().current_scene.add_child(shot)
+	var shot := ObjectPoolManager.acquire_into(path, get_tree().current_scene)
 	if shot.has_method("launch"):
 		var dir := (_player.global_position - global_position).normalized()
 		shot.launch(global_position, dir)

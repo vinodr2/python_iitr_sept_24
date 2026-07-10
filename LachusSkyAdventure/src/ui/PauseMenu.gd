@@ -40,7 +40,7 @@ func _on_pressed(item: String) -> void:
 			GameManager.save_now()
 			var l := Label.new(); l.text = "Saved!"; l.position = Vector2(520, 180)
 			l.modulate = Color(0.6, 1, 0.6); add_child(l)
-			get_tree().create_timer(1.2).timeout.connect(func(): if is_instance_valid(l): l.queue_free())
+			get_tree().create_timer(1.2).timeout.connect(l.queue_free)
 		"Settings":
 			pass  # a full settings panel opens here; kept minimal in this build
 		"Quit to Menu":
