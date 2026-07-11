@@ -1,12 +1,17 @@
 # Sound Manifest
 
-All audio is **placeholder / not-yet-authored**. `AudioManager` loads streams
-lazily and **no-ops silently** when a file is missing, so the game runs
-correctly without audio. Drop original or royalty-free files at the paths below
-to bring the soundscape to life — **no copyrighted audio may be used**.
+All audio is **original and provided**: `scripts/generate_audio.py` synthesizes
+23 sound effects and 19 short music loops (16-bit mono WAV, committed under
+`assets/audio/`) using only the Python standard library — no copyrighted
+samples. This is functional "programmer audio" so the game ships with sound;
+replace with a composed soundtrack later for polish.
+
+`AudioManager` cross-fades music and enables seamless looping on the WAV loops
+at runtime. It prefers a composed `.ogg` if present and falls back to the
+generated `.wav`, and it no-ops silently if a track is missing.
 
 ## Where files go
-- Music: `assets/audio/music/<name>.ogg` (looping OGG Vorbis)
+- Music: `assets/audio/music/<name>.ogg` (preferred) or `.wav` (generated loop)
 - SFX: `assets/audio/sfx/<name>.wav` (short WAV)
 
 Names below are exactly what the code requests via

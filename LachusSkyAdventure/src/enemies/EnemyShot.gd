@@ -16,6 +16,10 @@ func _ready() -> void:
 	collision_mask = (1 << 1) | (1 << 0)   # player + world
 	body_entered.connect(_on_body)
 	area_entered.connect(_on_body)
+	var sprite := get_node_or_null("Sprite")
+	var tex := SpriteUtil.load_tex("res://assets/sprites/projectiles/enemy_shot.svg")
+	if tex and sprite is Sprite2D:
+		(sprite as Sprite2D).texture = tex
 
 func launch(from: Vector2, dir: Vector2) -> void:
 	global_position = from

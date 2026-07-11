@@ -60,6 +60,11 @@ func _ready() -> void:
 	collision_layer = 1 << 1
 	collision_mask = 1 << 0
 	add_to_group("player")
+	# Apply the generated original art (falls back to the scene's placeholder
+	# frames if the SVG is absent).
+	SpriteUtil.apply_art(sprite, "res://assets/sprites/characters/lachu.svg",
+		PackedStringArray(["idle", "run", "jump", "double_jump", "fall", "fly",
+			"hover", "dash", "slow_fall", "hurt", "celebrate"]))
 	# Pre-warm the projectile pool so the first shot never hitches.
 	ObjectPoolManager.prewarm(PROJECTILE_SCENE, 24)
 	EventBus.player_spawned.emit(self)

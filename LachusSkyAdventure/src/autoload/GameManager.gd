@@ -27,6 +27,11 @@ var _dirty := false
 var _autosave_accum := 0.0
 var _current_screen: int = Constants.GameScreen.BOOT
 
+# Story routing (change_scene can't pass args, so the target chapter/next scene
+# are staged here and read by StoryScene on load).
+var pending_story_chapter := "intro"
+var pending_story_next := SCENE_MAIN_MENU
+
 func _ready() -> void:
 	# A default (unsaved) payload so systems referencing current_save before a
 	# slot is chosen never hit a null. Overwritten by start_new_game/continue.
@@ -91,6 +96,12 @@ func goto_main_menu() -> void:
 
 func goto_level_select() -> void:
 	change_screen(Constants.GameScreen.LEVEL_SELECT, SCENE_LEVEL_SELECT)
+
+## Plays a comic-style story chapter, then routes to `next_path`.
+func play_story(chapter: String, next_path: String) -> void:
+	pending_story_chapter = chapter
+	pending_story_next = next_path
+	change_screen(Constants.GameScreen.STORY, "res://scenes/ui/Story.tscn")
 
 ## Launches gameplay for a 1-based level number.
 func start_level(level_number: int) -> void:

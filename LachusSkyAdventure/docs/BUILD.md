@@ -24,12 +24,16 @@ Open `project.godot` in Godot and press **F5**, or headless:
 godot --path . 
 ```
 
-## Generate & validate content
+## Generate & validate content and assets
 
 ```bash
 python3 scripts/generate_levels.py     # (re)create the 100 level files
+python3 scripts/generate_art.py        # (re)create the 44 original sprite SVGs
+python3 scripts/generate_audio.py      # (re)create 23 SFX + 19 music loops
 python3 scripts/validate_project.py    # verify all JSON + cross-references
 ```
+The generated art/audio are committed, so a fresh clone already has them; rerun
+the scripts only if you change the generators.
 
 ## Create a release keystore (one time)
 
@@ -76,7 +80,7 @@ it. All steps use `working-directory`, so they work from either location.
 - **"export templates not found"** — install them for exactly 4.3 in the editor.
 - **Gradle/JDK errors** — confirm JDK 17 and `ANDROID_HOME`; re-install the
   Android build template.
-- **App is silent** — expected: audio files are placeholders. See
-  `docs/SOUND_MANIFEST.md`.
-- **Magenta boxes** — expected: sprites are `PlaceholderTexture2D`. See
-  `docs/ASSET_MANIFEST.md`.
+- **No sound** — confirm the WAVs exist (`assets/audio/`); rerun
+  `scripts/generate_audio.py` if missing. See `docs/SOUND_MANIFEST.md`.
+- **Sprites look flat/simple** — expected: art is single-frame generated SVG.
+  Replace with multi-frame `SpriteFrames` per `docs/ASSET_MANIFEST.md`.

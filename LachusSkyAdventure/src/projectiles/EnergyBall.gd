@@ -30,6 +30,9 @@ func _ready() -> void:
 	collision_mask = (1 << 2) | (1 << 0) | (1 << 7)   # enemy, world, hazard
 	body_entered.connect(_on_body_entered)
 	area_entered.connect(_on_area_entered)
+	var tex := SpriteUtil.load_tex("res://assets/sprites/projectiles/energy_ball.svg")
+	if tex and sprite:
+		sprite.texture = tex
 
 ## Configure and fire. Called by the shooter right after acquiring from pool.
 func launch(from: Vector2, dir: Vector2, type: int, shooter: Node) -> void:

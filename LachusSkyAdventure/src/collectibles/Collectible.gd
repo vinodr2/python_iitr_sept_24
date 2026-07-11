@@ -23,6 +23,11 @@ func _ready() -> void:
 	area_entered.connect(_on_area_entered)
 	_base_y = position.y
 	add_to_group("collectible")
+	# Apply the generated original art for this collectible type.
+	var tex := SpriteUtil.load_tex("res://assets/sprites/collectibles/%s.svg" % Constants.collectible_name(type))
+	if tex and sprite is Sprite2D:
+		(sprite as Sprite2D).texture = tex
+		sprite.modulate = Color.WHITE
 
 func _physics_process(delta: float) -> void:
 	if _collected:

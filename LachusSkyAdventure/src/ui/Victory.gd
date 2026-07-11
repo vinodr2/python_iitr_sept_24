@@ -27,7 +27,10 @@ func _ready() -> void:
 	star_lbl.modulate = Color(1, 0.9, 0.3)
 	v.add_child(star_lbl)
 
-	if not final:
+	if final:
+		# Beat the game — play the finale comic, then roll credits.
+		_btn(v, "See the Ending", func(): GameManager.play_story("finale", "res://scenes/ui/Credits.tscn"))
+	else:
 		_btn(v, "Next Level", GameManager.advance_to_next_level)
 	_btn(v, "Retry", func(): GameManager.start_level(lvl))
 	_btn(v, "Level Select", GameManager.goto_level_select)

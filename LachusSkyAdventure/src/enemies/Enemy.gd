@@ -40,6 +40,9 @@ func _ready() -> void:
 	collision_mask = (1 << 0)        # collide with world only for movement
 	_home = global_position
 	_apply_config(EnemyDB.get_config(config_id))
+	# Apply the generated original art for this enemy id.
+	SpriteUtil.apply_art(sprite, "res://assets/sprites/enemies/%s.svg" % config_id,
+		PackedStringArray(["idle", "run", "fly", "jump", "die"]))
 	_player = _find_player()
 	_play("idle")
 

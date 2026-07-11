@@ -8,7 +8,8 @@ extends Node
 ## and evaluated against gameplay events routed through the EventBus.
 
 var _achievement_defs: Array = []
-var _run_stats: Dictionary = {}      ## per-session counters for achievement checks
+var _run_stats: Dictionary = {}      ## per-run counters for achievement checks
+var _coin_mult: int = 1              ## active Coin Multiplier power-up factor
 
 func _ready() -> void:
 	_load_achievement_defs()
@@ -18,6 +19,17 @@ func _ready() -> void:
 	EventBus.collectible_gathered.connect(_on_collectible_gathered)
 	EventBus.level_completed.connect(_on_level_completed)
 	EventBus.boss_defeated.connect(_on_boss_defeated)
+	EventBus.level_started.connect(func(_n): _reset_run_stats())
+	EventBus.powerup_activated.connect(_on_powerup_activated)
+	EventBus.powerup_expired.connect(_on_powerup_expired)
+
+func _on_powerup_activated(type: int, _duration: float) -> void:
+	if type == Constants.PowerupType.COIN_MULTIPLIER:
+		_coin_mult = 2
+
+func _on_powerup_expired(type: int) -> void:
+	if type == Constants.PowerupType.COIN_MULTIPLIER:
+		_coin_mult = 1
 
 # ---------------------------------------------------------------------------
 #  XP & levelling
@@ -157,7 +169,7 @@ func _on_enemy_defeated(_type: int, _pos: Vector2) -> void:
 
 func _on_collectible_gathered(type: int, amount: int, _pos: Vector2) -> void:
 	if type == Constants.CollectibleType.COIN:
-		add_coins(amount * Constants.COIN_VALUE)
+		add_coins(amount * Constants.COIN_VALUE * _coin_mult)
 	_run_stats["collected"] = int(_run_stats.get("collected", 0)) + amount
 	_check_threshold_achievements()
 

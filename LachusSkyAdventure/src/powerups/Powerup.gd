@@ -17,6 +17,11 @@ func _ready() -> void:
 	body_entered.connect(_on_body)
 	area_entered.connect(_on_body)
 	add_to_group("powerup")
+	var sprite := get_node_or_null("Sprite")
+	var tex := SpriteUtil.load_tex("res://assets/sprites/powerups/%s.svg" % Constants.powerup_name(type))
+	if tex and sprite is Sprite2D:
+		(sprite as Sprite2D).texture = tex
+		sprite.modulate = Color.WHITE
 
 func _on_body(node: Node) -> void:
 	if _taken or not node.is_in_group("player"):

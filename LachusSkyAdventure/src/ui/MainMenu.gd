@@ -55,9 +55,13 @@ func _on_pressed(item: String) -> void:
 	EventBus.request_sfx.emit("ui_click")
 	match item:
 		"Play":
-			if not GameManager.continue_game(0):
+			if GameManager.continue_game(0):
+				# Existing save — straight to level select.
+				GameManager.goto_level_select()
+			else:
+				# Brand-new game — play the intro comic, then level select.
 				GameManager.start_new_game(0)
-			GameManager.goto_level_select()
+				GameManager.play_story("intro", GameManager.SCENE_LEVEL_SELECT)
 		"Continue":
 			if GameManager.continue_game(0):
 				GameManager.start_level(GameManager.current_level)
@@ -67,8 +71,12 @@ func _on_pressed(item: String) -> void:
 			GameManager.change_screen(Constants.GameScreen.SHOP, "res://scenes/ui/Shop.tscn")
 		"Achievements":
 			GameManager.change_screen(Constants.GameScreen.ACHIEVEMENTS, "res://scenes/ui/Achievements.tscn")
-		"Collection", "Character", "Credits":
-			_toast("%s screen — coming soon" % item)
+		"Collection":
+			GameManager.change_screen(Constants.GameScreen.COLLECTION, "res://scenes/ui/Collection.tscn")
+		"Character":
+			GameManager.change_screen(Constants.GameScreen.CHARACTER, "res://scenes/ui/Character.tscn")
+		"Credits":
+			GameManager.change_screen(Constants.GameScreen.CREDITS, "res://scenes/ui/Credits.tscn")
 
 func _toast(msg: String) -> void:
 	var l := Label.new()

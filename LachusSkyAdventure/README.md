@@ -7,9 +7,11 @@ Crystals, rescue animals, defeat bosses, and save the floating kingdom of Sky
 Valley.
 
 > **Original work.** All code, art, audio and design in this repository are
-> original. No copyrighted assets are used. The current art and audio are
-> clearly-identified **placeholders** (see the manifests in [`docs/`](docs/))
-> designed to be swapped for finished assets without code changes.
+> original. No copyrighted assets are used. Art and audio are **generated
+> procedurally** (`scripts/generate_art.py`, `scripts/generate_audio.py`) —
+> original cartoon SVG sprites and chiptune-style sound — so the game looks and
+> sounds complete today, and finished hand-crafted assets can drop in without
+> code changes (see the manifests in [`docs/`](docs/)).
 
 ---
 
@@ -27,7 +29,9 @@ Valley.
 | Object pooling, mobile renderer, 60 FPS targeting | ✅ Implemented |
 | Android APK/AAB export config + build scripts + CI | ✅ Implemented |
 | Automated tests (save, progression, levels, player, constants) | ✅ Implemented |
-| Final art, music, SFX | 🎨 Placeholders (manifests provided) |
+| Original art — 44 cartoon SVG sprites (player/enemies/bosses/items) | ✅ Generated (`scripts/generate_art.py`) |
+| Original audio — 23 SFX + 19 music loops | ✅ Generated (`scripts/generate_audio.py`) |
+| Hand-drawn multi-frame animations / composed soundtrack | 🎨 Future polish (single-frame art + chiptune today) |
 
 See [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) for the full design and
 [`docs/TESTING_CHECKLIST.md`](docs/TESTING_CHECKLIST.md) for QA coverage.
@@ -54,9 +58,11 @@ export LACHU_KEYSTORE_PASS=********
 ./scripts/build_apk.sh   # or ./scripts/build_aab.sh for a Play Store bundle
 ```
 
-### Regenerate the 100 levels
+### Regenerate content & assets
 ```bash
 python3 scripts/generate_levels.py      # writes data/levels/level_001..100.json
+python3 scripts/generate_art.py         # writes 44 original sprite SVGs
+python3 scripts/generate_audio.py       # writes 23 SFX + 19 music loops (WAV)
 python3 scripts/validate_project.py     # sanity-checks all data
 ```
 

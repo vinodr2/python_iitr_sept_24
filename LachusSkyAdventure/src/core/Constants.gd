@@ -130,6 +130,16 @@ func collectible_from_name(n: String) -> int:
 func powerup_from_name(n: String) -> int:
 	return _powerup_map.get(n, PowerupType.SHIELD)
 
+## Lowercase enum-key name for a collectible/power-up type (matches art & data
+## file names, e.g. CollectibleType.GOLDEN_YARN -> "golden_yarn").
+func collectible_name(type: int) -> String:
+	var keys := CollectibleType.keys()
+	return String(keys[type]).to_lower() if type >= 0 and type < keys.size() else "coin"
+
+func powerup_name(type: int) -> String:
+	var keys := PowerupType.keys()
+	return String(keys[type]).to_lower() if type >= 0 and type < keys.size() else "shield"
+
 ## Human-readable label for a shot type enum value.
 func shot_name(shot: int) -> String:
 	var keys := ShotType.keys()

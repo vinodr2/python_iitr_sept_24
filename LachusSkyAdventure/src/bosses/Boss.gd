@@ -29,6 +29,8 @@ func _ready() -> void:
 	collision_layer = 1 << 2
 	collision_mask = 1 << 0
 	_apply_config(_load_config())
+	SpriteUtil.apply_art(sprite, "res://assets/sprites/bosses/%s.svg" % boss_id,
+		PackedStringArray(["idle"]))
 	_player = _find_player()
 	EventBus.boss_spawned.emit(boss_name, max_health)
 	EventBus.boss_phase_changed.emit(current_phase)

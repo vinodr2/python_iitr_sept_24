@@ -41,7 +41,7 @@ func play_music(track_name: String) -> void:
 	if track_name == _current_track:
 		return
 	_current_track = track_name
-	var stream := _load_stream(MUSIC_DIR + track_name + ".ogg")
+	var stream := _load_music(track_name)
 	var incoming := _music_b if _active_music == _music_a else _music_a
 	incoming.stream = stream
 	if stream == null:
@@ -108,6 +108,21 @@ func _make_player(bus_name: String) -> AudioStreamPlayer:
 	p.bus = bus_name
 	add_child(p)
 	return p
+
+## Loads a music track, preferring a composed .ogg but falling back to the
+## generated .wav loop. WAV loops are made seamless by enabling forward looping.
+func _load_music(track_name: String) -> AudioStream:
+	var stream := _load_stream(MUSIC_DIR + track_name + ".ogg")
+	if stream == null:
+		stream = _load_stream(MUSIC_DIR + track_name + ".wav")
+	if stream is AudioStreamWav:
+		var wav := stream as AudioStreamWav
+		wav.loop_mode = AudioStreamWav.LOOP_FORWARD
+		wav.loop_begin = 0
+		wav.loop_end = wav.data.size() / 2   # 16-bit mono: 2 bytes/frame
+	elif stream is AudioStreamOggVorbis:
+		(stream as AudioStreamOggVorbis).loop = true
+	return stream
 
 func _load_stream(path: String) -> AudioStream:
 	if _stream_cache.has(path):

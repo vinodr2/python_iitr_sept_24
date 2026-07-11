@@ -15,6 +15,9 @@ var _image: TextureRect
 var _caption: Label
 
 func _ready() -> void:
+	# Chapter/target are staged on GameManager (change_scene can't pass args).
+	chapter = GameManager.pending_story_chapter
+	next_scene = GameManager.pending_story_next
 	var bg := ColorRect.new(); bg.color = Color(0.05, 0.06, 0.1)
 	bg.anchors_preset = Control.PRESET_FULL_RECT; add_child(bg)
 
